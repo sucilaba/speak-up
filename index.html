@@ -4,16 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Speak Up! — Hobby Adventure</title>
-  <!-- Google Fonts untuk nuansa ceria & ramah anak -->
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Dekorasi Latar Belakang Langit & Kota Kartun (Seperti Referensi) -->
+  <div class="sky-decor">
+    <div class="cloud cloud-1">☁️</div>
+    <div class="cloud cloud-2">☁️</div>
+  </div>
+  <div class="ground-decor">
+    <div class="houses-row">
+      <div class="house h-red"><div class="roof"></div><div class="door"></div></div>
+      <div class="house h-blue"><div class="roof"></div><div class="door"></div></div>
+      <div class="house h-green"><div class="roof"></div><div class="door"></div></div>
+      <div class="house h-yellow"><div class="roof"></div><div class="door"></div></div>
+    </div>
+    <div class="grass-strip"></div>
+  </div>
+
   <div class="app-container">
     <!-- TOP BAR -->
     <header class="top-bar">
       <div class="brand">
-        <span class="logo-icon">🗣️</span>
+        <span class="logo-icon">💬</span>
         <h1>Speak Up! <small>Hobby Adventure</small></h1>
       </div>
       <div class="stats-bar">
@@ -29,13 +43,11 @@
 
     <!-- SCREEN 1: CHARACTER SELECTION -->
     <section id="screen-character" class="screen active">
-      <div class="card-panel">
+      <div class="comic-card">
         <h2>Choose Your Speaking Buddy! 👋</h2>
-        <p class="subtitle">Pick a friend to practice talking about hobbies with you.</p>
+        <p class="subtitle">Pick a friend to explore Hobby Town and practice speaking together.</p>
         
-        <div class="character-grid" id="characterGrid">
-          <!-- Diisi otomatis oleh script.js -->
-        </div>
+        <div class="character-grid" id="characterGrid"></div>
 
         <button id="btnStartAdventure" class="btn btn-primary btn-large" disabled>
           Let's Go! 🚀
@@ -45,34 +57,69 @@
 
     <!-- SCREEN 2: SITUATION / MAP SELECTION -->
     <section id="screen-situations" class="screen">
-      <div class="card-panel">
+      <div class="comic-card">
         <div class="panel-header-row">
           <button id="btnChangeBuddy" class="btn btn-small btn-outline">🔄 Change Buddy</button>
           <h2>Where do you want to go? 🗺️</h2>
           <div style="width: 110px;"></div>
         </div>
-        <p class="subtitle">Choose a place to start your English conversation!</p>
+        <p class="subtitle">Choose a place to learn new words and start talking!</p>
 
-        <div class="situation-grid" id="situationGrid">
-          <!-- Diisi otomatis oleh script.js -->
+        <div class="situation-grid" id="situationGrid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: LANGKAH 1 DARI 2 — WORD BANK (MATERI KOSAKATA) -->
+    <section id="screen-wordbank" class="screen">
+      <div class="comic-card wordbank-card">
+        <div class="wb-top-nav">
+          <button id="btnWbBackToMap" class="btn btn-small btn-outline">⬅️ Back to Places</button>
+          <span class="place-badge" id="wbPlaceBadge">🎨 Hobby Club</span>
+        </div>
+
+        <div class="wordbank-layout">
+          <!-- Kolom Kiri: Karakter + Speech Bubble Kuning -->
+          <div class="wb-left-col">
+            <div class="wb-speech-bubble" id="wbSpeechBubble">
+              Hi, I'm Mia! Pelajari kata-kata ini dulu, ya.
+            </div>
+            <div class="wb-character-frame" id="wbCharacterFrame">
+              <span id="wbCharacterAvatar">🐰</span>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Kategori Kata + Tombol Audio -->
+          <div class="wb-right-col">
+            <span class="step-label">LANGKAH 1 DARI 2</span>
+            <h2 class="wb-title">Word Bank</h2>
+            <p class="wb-desc" id="wbDescription">
+              Kenalan dengan kosakata hobi sebelum mulai berbicara. Ketuk kata untuk mendengar cara membacanya, lalu pakai di percakapan!
+            </p>
+
+            <div id="wbCategoriesContainer" class="wb-categories">
+              <!-- Kategori & Chip Kata diisi oleh script.js -->
+            </div>
+
+            <div class="wb-footer-action">
+              <button id="btnProceedToSpeak" class="btn btn-primary btn-large">
+                Mulai Berbicara (Langkah 2) ➡️
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 3: INTERACTIVE CONVERSATION -->
+    <!-- SCREEN 4: LANGKAH 2 DARI 2 — INTERACTIVE CONVERSATION (TANPA SUARA KARAKTER) -->
     <section id="screen-conversation" class="screen">
-      <div class="conversation-stage" id="conversationStage">
-        <!-- Stage Header -->
+      <div class="comic-card conversation-stage" id="conversationStage">
         <div class="stage-header">
-          <button id="btnBackToMap" class="btn btn-small btn-white">⬅️ Back to Places</button>
-          <div class="place-pill" id="currentPlaceTitle">🎨 Hobby Club</div>
-          <div class="progress-dots" id="progressDots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-          </div>
+          <button id="btnBackToWordBank" class="btn btn-small btn-outline">📖 Word Bank</button>
+          <div class="step-pill">LANGKAH 2 DARI 2 • <span id="currentPlaceTitle">🎨 Hobby Club</span></div>
+          <div class="progress-dots" id="progressDots"></div>
         </div>
 
-        <!-- Character & Speech Bubble -->
+        <!-- Character & Speech Bubble (Text Only, No Annoying Robot Voice) -->
         <div class="dialogue-area">
           <div class="character-stage">
             <div class="character-avatar-big" id="stageCharacterAvatar">🦁</div>
@@ -81,19 +128,14 @@
 
           <div class="speech-bubble">
             <p id="characterQuestion">Hi! What is your favorite hobby?</p>
-            <button id="btnListenQuestion" class="btn-listen" title="Listen again">
-              🔊 Listen
-            </button>
           </div>
         </div>
 
-        <!-- Visual Prompts & Scaffolds (Hints & Starters) -->
+        <!-- Scaffolds (Hints bisa diklik bunyi + Sentence Starter) -->
         <div class="scaffolds-box">
           <div class="scaffold-section">
-            <span class="scaffold-label">💡 Vocabulary Hints (Tap to hear):</span>
-            <div class="vocab-chips" id="vocabChips">
-              <!-- Diisi otomatis oleh script.js -->
-            </div>
+            <span class="scaffold-label">💡 Vocabulary Hints (Ketuk untuk dengar cara baca):</span>
+            <div class="vocab-chips" id="vocabChips"></div>
           </div>
 
           <div class="scaffold-section">
@@ -133,9 +175,9 @@
       </div>
     </section>
 
-    <!-- SCREEN 4: REWARD / COMPLETION MODAL -->
+    <!-- SCREEN 5: REWARD / COMPLETION -->
     <section id="screen-reward" class="screen">
-      <div class="card-panel reward-panel">
+      <div class="comic-card reward-panel">
         <div class="stars-celebration">⭐⭐⭐</div>
         <h2>You Did It! Amazing! 🎉</h2>
         <p class="subtitle" id="rewardMessage">You practiced speaking English at the Hobby Club!</p>

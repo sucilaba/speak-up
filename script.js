@@ -1,12 +1,12 @@
 // ==========================================
-// 1. DATA: CHARACTERS & 6 HOBBY SCENARIOS
+// 1. DATA: CHARACTERS & 6 HOBBY SCENARIOS + WORD BANK
 // ==========================================
 
 const CHARACTERS = [
-  { id: 'leo', name: 'Leo', avatar: '🦁', trait: 'Cheerful & Sporty' },
-  { id: 'mia', name: 'Mia', avatar: '🐰', trait: 'Creative & Musical' },
-  { id: 'max', name: 'Max', avatar: '🐼', trait: 'Friendly Bookworm' },
-  { id: 'pip', name: 'Pip', avatar: '🦊', trait: 'Curious Explorer' }
+  { id: 'leo', name: 'Leo', avatar: '🦁', trait: 'Cheerful & Sporty', frameBg: '#fef3c7' },
+  { id: 'mia', name: 'Mia', avatar: '🐰', trait: 'Creative & Musical', frameBg: '#ffe4e6' },
+  { id: 'max', name: 'Max', avatar: '🐼', trait: 'Friendly Bookworm', frameBg: '#e0f2fe' },
+  { id: 'pip', name: 'Pip', avatar: '🦊', trait: 'Curious Explorer', frameBg: '#f3e8ff' }
 ];
 
 const SITUATIONS = [
@@ -16,15 +16,43 @@ const SITUATIONS = [
     icon: '🎨',
     focus: 'Talking about hobbies',
     bgColor: '#f3e7ff',
+    wordBank: [
+      {
+        category: 'Fun Hobbies',
+        words: [
+          { icon: '🎨', text: 'drawing' },
+          { icon: '💃', text: 'dancing' },
+          { icon: '🍳', text: 'cooking' },
+          { icon: '📸', text: 'taking photos' }
+        ]
+      },
+      {
+        category: 'Feelings & Reasons',
+        words: [
+          { icon: '😄', text: 'fun' },
+          { icon: '✨', text: 'exciting' },
+          { icon: '😌', text: 'relaxing' },
+          { icon: '❤️', text: 'happy' }
+        ]
+      },
+      {
+        category: 'Useful Words',
+        words: [
+          { icon: '⭐', text: 'favorite' },
+          { icon: '💡', text: 'because' },
+          { icon: '👍', text: 'I like' }
+        ]
+      }
+    ],
     questions: [
       {
         text: "Hi there! Welcome to the Hobby Club. What is your favorite hobby?",
-        hints: ["🎨 drawing", "💃 dancing", "🍳 cooking", "📸 photography", "🎮 playing games"],
+        hints: ["🎨 drawing", "💃 dancing", "🍳 cooking", "📸 taking photos"],
         starter: "My favorite hobby is __________."
       },
       {
         text: "That sounds awesome! Why do you like doing that hobby?",
-        hints: ["😄 it is fun", "✨ it is exciting", "😌 it makes me happy", "🧠 I can learn new things"],
+        hints: ["😄 it is fun", "✨ it is exciting", "😌 it is relaxing"],
         starter: "I like it because __________."
       }
     ]
@@ -34,17 +62,37 @@ const SITUATIONS = [
     title: 'School Library',
     icon: '📚',
     focus: 'Talking about reading preferences',
-    bgColor: '#fff3b0',
-    questions: [
+    bgColor: '#fef9c3',
+    wordBank: [
       {
-        text: "Shhh... welcome to the School Library! Do you like reading books?",
-        hints: ["📖 yes, I love reading", "🦸 comic books", "🐉 adventure stories", "🔬 science books"],
-        starter: "Yes, I like reading __________."
+        category: 'Types of Books',
+        words: [
+          { icon: '🦸', text: 'comic books' },
+          { icon: '🐉', text: 'storybooks' },
+          { icon: '🔬', text: 'science books' },
+          { icon: '📰', text: 'magazines' }
+        ]
       },
       {
-        text: "Ooh, nice choice! What is your favorite story or book about?",
-        hints: ["🚀 space", "🦁 animals", "🪄 magic", "🏰 brave heroes"],
-        starter: "My favorite book is about __________."
+        category: 'Book Topics',
+        words: [
+          { icon: '🚀', text: 'space' },
+          { icon: '🦁', text: 'animals' },
+          { icon: '🪄', text: 'magic' },
+          { icon: '🏰', text: 'adventure' }
+        ]
+      }
+    ],
+    questions: [
+      {
+        text: "Welcome to the School Library! What kind of books do you like reading?",
+        hints: ["🦸 comic books", "🐉 storybooks", "🔬 science books"],
+        starter: "I like reading __________."
+      },
+      {
+        text: "Nice choice! What is your favorite story about?",
+        hints: ["🚀 space", "🦁 animals", "🪄 magic", "🏰 adventure"],
+        starter: "My favorite story is about __________."
       }
     ]
   },
@@ -53,17 +101,37 @@ const SITUATIONS = [
     title: 'Playground',
     icon: '⚽',
     focus: 'Talking about favorite sports',
-    bgColor: '#caffbf',
+    bgColor: '#dcfce7',
+    wordBank: [
+      {
+        category: 'Popular Sports',
+        words: [
+          { icon: '⚽', text: 'soccer' },
+          { icon: '🏀', text: 'basketball' },
+          { icon: '🏸', text: 'badminton' },
+          { icon: '🏊', text: 'swimming' },
+          { icon: '🚴', text: 'cycling' }
+        ]
+      },
+      {
+        category: 'Action & Skill',
+        words: [
+          { icon: '🏆', text: 'good at it' },
+          { icon: '😄', text: 'just for fun' },
+          { icon: '💪', text: 'practice' }
+        ]
+      }
+    ],
     questions: [
       {
         text: "Let's play outside! What sport do you like to play?",
-        hints: ["⚽ soccer", "🏀 basketball", "🏸 badminton", "🏊 swimming", "🚴 cycling"],
+        hints: ["⚽ soccer", "🏀 basketball", "🏸 badminton", "🏊 swimming"],
         starter: "I like to play __________."
       },
       {
         text: "Cool! Are you good at it, or do you play just for fun?",
-        hints: ["🏆 I am good at it", "😄 I play for fun", "💪 I practice every week"],
-        starter: "I play __________."
+        hints: ["🏆 I am good at it", "😄 I play just for fun"],
+        starter: "I __________."
       }
     ]
   },
@@ -72,17 +140,37 @@ const SITUATIONS = [
     title: 'Music Room',
     icon: '🎸',
     focus: 'Talking about musical instruments',
-    bgColor: '#ffc8dd',
+    bgColor: '#ffe4e6',
+    wordBank: [
+      {
+        category: 'Musical Instruments',
+        words: [
+          { icon: '🎸', text: 'guitar' },
+          { icon: '🎹', text: 'piano' },
+          { icon: '🥁', text: 'drums' },
+          { icon: '🎻', text: 'violin' },
+          { icon: '🪈', text: 'flute' }
+        ]
+      },
+      {
+        category: 'Music Actions',
+        words: [
+          { icon: '🎶', text: 'play music' },
+          { icon: '🎤', text: 'sing songs' },
+          { icon: '🎧', text: 'listen to music' }
+        ]
+      }
+    ],
     questions: [
       {
         text: "Welcome to the Music Room! What musical instrument do you like?",
-        hints: ["🎸 guitar", "🎹 piano", "🥁 drums", "🎻 violin", "🎤 singing"],
+        hints: ["🎸 guitar", "🎹 piano", "🥁 drums", "🎻 violin"],
         starter: "I like the __________."
       },
       {
-        text: "Can you play any musical instrument, or would you like to learn one?",
-        hints: ["🎶 I can play piano", "✨ I want to learn guitar", "🎵 I love listening to music"],
-        starter: "I can play / I want to learn __________."
+        text: "Can you play an instrument, or do you like singing?",
+        hints: ["🎹 I can play piano", "🎤 I like singing", "✨ I want to learn guitar"],
+        starter: "__________."
       }
     ]
   },
@@ -91,7 +179,25 @@ const SITUATIONS = [
     title: 'After-School Club',
     icon: '🕒',
     focus: 'Talking about when hobbies are done',
-    bgColor: '#d8f3dc',
+    bgColor: '#e0f2fe',
+    wordBank: [
+      {
+        category: 'Time of Day',
+        words: [
+          { icon: '☀️', text: 'after school' },
+          { icon: '🌤️', text: 'in the afternoon' },
+          { icon: '🌙', text: 'in the evening' }
+        ]
+      },
+      {
+        category: 'Days & Frequency',
+        words: [
+          { icon: '📅', text: 'on weekends' },
+          { icon: '⏰', text: 'every day' },
+          { icon: '🗓️', text: 'on Sundays' }
+        ]
+      }
+    ],
     questions: [
       {
         text: "School is over! When do you usually do your favorite hobby?",
@@ -99,8 +205,8 @@ const SITUATIONS = [
         starter: "I usually do my hobby __________."
       },
       {
-        text: "How many hours do you spend on your hobby?",
-        hints: ["⏱️ one hour", "🕑 two hours", "⚡ thirty minutes"],
+        text: "How long do you usually spend on your hobby?",
+        hints: ["⏱️ thirty minutes", "🕑 one hour", "🕒 two hours"],
         starter: "I spend about __________."
       }
     ]
@@ -110,16 +216,36 @@ const SITUATIONS = [
     title: 'Weekend Meetup',
     icon: '🤝',
     focus: 'Talking about who students do hobbies with',
-    bgColor: '#fde4cf',
+    bgColor: '#ffedd5',
+    wordBank: [
+      {
+        category: 'People',
+        words: [
+          { icon: '👫', text: 'my best friend' },
+          { icon: '👨‍👩‍👧', text: 'my family' },
+          { icon: '👦', text: 'my brother' },
+          { icon: '👧', text: 'my sister' },
+          { icon: '🙋', text: 'by myself' }
+        ]
+      },
+      {
+        category: 'Together Activities',
+        words: [
+          { icon: '🎲', text: 'play games' },
+          { icon: '🚴', text: 'ride bikes' },
+          { icon: '🎨', text: 'draw pictures' }
+        ]
+      }
+    ],
     questions: [
       {
         text: "Happy weekend! Who do you usually do your hobby with?",
-        hints: ["👫 my best friend", "👨‍👩‍👧 my family", "👦 my brother or sister", "🙋 by myself"],
+        hints: ["👫 my best friend", "👨‍👩‍👧 my family", "👦 my brother", "🙋 by myself"],
         starter: "I usually do my hobby with __________."
       },
       {
         text: "What fun activity do you do together?",
-        hints: ["⚽ play sports together", "🎨 draw pictures", "🚴 ride bikes", "🎲 play board games"],
+        hints: ["🎲 play games", "🚴 ride bikes", "🎨 draw pictures"],
         starter: "Together, we __________."
       }
     ]
@@ -144,6 +270,7 @@ let state = {
 const screens = {
   character: document.getElementById('screen-character'),
   situations: document.getElementById('screen-situations'),
+  wordbank: document.getElementById('screen-wordbank'),
   conversation: document.getElementById('screen-conversation'),
   reward: document.getElementById('screen-reward')
 };
@@ -155,6 +282,13 @@ const starCountEl = document.getElementById('starCount');
 const buddyBadge = document.getElementById('buddyBadge');
 const buddyBadgeAvatar = document.getElementById('buddyBadgeAvatar');
 const buddyBadgeName = document.getElementById('buddyBadgeName');
+
+// Word Bank DOM
+const wbPlaceBadge = document.getElementById('wbPlaceBadge');
+const wbSpeechBubble = document.getElementById('wbSpeechBubble');
+const wbCharacterFrame = document.getElementById('wbCharacterFrame');
+const wbCharacterAvatar = document.getElementById('wbCharacterAvatar');
+const wbCategoriesContainer = document.getElementById('wbCategoriesContainer');
 
 // Conversation DOM
 const conversationStage = document.getElementById('conversationStage');
@@ -174,19 +308,48 @@ const btnNextQuestion = document.getElementById('btnNextQuestion');
 const browserWarning = document.getElementById('browserWarning');
 
 // ==========================================
-// 4. SPEECH SYNTHESIS (Character Voice)
+// 4. CLEAN WORD PRONUNCIATION (Hanya di Word Bank & Hints)
 // ==========================================
-function speakText(text) {
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-    // Hapus emoji sebelum dibacakan
-    const cleanText = text.replace(/[\u{1F600}-\u{1F6FF}|\u{2600}-\u{26FF}|\u{1F300}-\u{1F5FF}|\u{1F900}-\u{1F9FF}]/gu, '');
-    const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.lang = 'en-US';
-    utterance.rate = 0.92; // Sedikit lebih lambat agar mudah dipahami siswa SD
-    utterance.pitch = 1.15;
-    window.speechSynthesis.speak(utterance);
+let preferredVoice = null;
+
+function loadCleanEnglishVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  // Prioritaskan suara English yang natural & lembut (misal Google US English / Samantha / Zira)
+  preferredVoice =
+    voices.find(v => v.name.includes('Google US English')) ||
+    voices.find(v => v.name.includes('Samantha')) ||
+    voices.find(v => v.name.includes('Zira')) ||
+    voices.find(v => v.lang.startsWith('en-US')) ||
+    voices.find(v => v.lang.startsWith('en'));
+}
+
+if ('speechSynthesis' in window) {
+  loadCleanEnglishVoice();
+  window.speechSynthesis.onvoiceschanged = loadCleanEnglishVoice;
+}
+
+function speakWord(rawText, pillElement = null) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+
+  // Bersihkan emoji agar hanya kata bahasa Inggris yang dibaca
+  const cleanText = rawText
+    .replace(/[\u{1F300}-\u{1FAFF}|\u{2600}-\u{27BF}]/gu, '')
+    .trim();
+
+  const utterance = new SpeechSynthesisUtterance(cleanText);
+  utterance.lang = 'en-US';
+  if (preferredVoice) utterance.voice = preferredVoice;
+  utterance.rate = 0.9; // Jelas untuk pelafalan kosakata
+  utterance.pitch = 1.05;
+
+  if (pillElement) {
+    pillElement.classList.add('speaking');
+    utterance.onend = () => pillElement.classList.remove('speaking');
   }
+
+  window.speechSynthesis.speak(utterance);
 }
 
 // ==========================================
@@ -217,7 +380,7 @@ if (SpeechRecognition) {
     transcriptText.textContent = `"${transcript}"`;
 
     if (event.results[0].isFinal) {
-      handleSuccessfulSpeech(transcript);
+      handleSuccessfulSpeech();
     }
   };
 
@@ -236,7 +399,7 @@ if (SpeechRecognition) {
   };
 } else {
   browserWarning.style.display = 'block';
-  browserWarning.textContent = '⚠️ Your browser does not support Voice Input. Please use Google Chrome or Microsoft Edge.';
+  browserWarning.textContent = '⚠️ Browser kamu tidak mendukung Voice Input. Gunakan Google Chrome atau Microsoft Edge.';
 }
 
 function stopListeningUI() {
@@ -245,26 +408,24 @@ function stopListeningUI() {
   micLabel.textContent = 'Tap to Speak';
 }
 
-function handleSuccessfulSpeech(transcript) {
+function handleSuccessfulSpeech() {
   const positiveResponses = [
     "🎉 Great job! That was wonderful!",
     "🌟 Awesome speaking! You sound great!",
     "👏 High five! Keep going!",
     "💫 Fantastic answer! Very clear!"
   ];
-  const randomPraise = positiveResponses[Math.floor(Math.random() * positiveResponses.length)];
-  
-  feedbackBanner.textContent = randomPraise;
+  feedbackBanner.textContent = positiveResponses[Math.floor(Math.random() * positiveResponses.length)];
   feedbackBanner.style.display = 'block';
   btnRetry.style.display = 'inline-block';
   btnNextQuestion.style.display = 'inline-block';
-  speakText("Great job!");
 }
 
 // ==========================================
 // 6. RENDER & NAVIGATION FUNCTIONS
 // ==========================================
 function switchScreen(screenName) {
+  window.speechSynthesis.cancel();
   Object.values(screens).forEach(s => s.classList.remove('active'));
   screens[screenName].classList.add('active');
 }
@@ -284,7 +445,6 @@ function renderCharacters() {
       card.classList.add('selected');
       state.selectedCharacter = char;
       btnStartAdventure.disabled = false;
-      speakText(`Hi! I am ${char.name}!`);
     });
     characterGrid.appendChild(card);
   });
@@ -305,19 +465,57 @@ function renderSituations() {
       </div>
       <div class="sit-focus">${sit.focus}</div>
     `;
-    card.addEventListener('click', () => startSituation(sit));
+    card.addEventListener('click', () => openWordBank(sit));
     situationGrid.appendChild(card);
   });
 }
 
-function startSituation(situation) {
+// LANGKAH 1 DARI 2: BUKA WORD BANK (MATERI DULU)
+function openWordBank(situation) {
   state.currentSituation = situation;
+  const buddy = state.selectedCharacter;
+
+  wbPlaceBadge.textContent = `${situation.icon} ${situation.title}`;
+  wbSpeechBubble.textContent = `Hi, I'm ${buddy.name}! Pelajari kata-kata ini dulu, ya.`;
+  wbCharacterAvatar.textContent = buddy.avatar;
+  wbCharacterFrame.style.backgroundColor = buddy.frameBg;
+
+  wbCategoriesContainer.innerHTML = '';
+  situation.wordBank.forEach(group => {
+    const groupDiv = document.createElement('div');
+    groupDiv.innerHTML = `<div class="wb-category-title">${group.category}</div>`;
+
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'wb-word-row';
+
+    group.words.forEach(wordObj => {
+      const pill = document.createElement('button');
+      pill.className = 'wb-word-pill';
+      pill.innerHTML = `
+        <span>${wordObj.icon}</span>
+        <span>${wordObj.text}</span>
+        <span class="speaker-icon">🔊</span>
+      `;
+      pill.addEventListener('click', () => speakWord(wordObj.text, pill));
+      rowDiv.appendChild(pill);
+    });
+
+    groupDiv.appendChild(rowDiv);
+    wbCategoriesContainer.appendChild(groupDiv);
+  });
+
+  switchScreen('wordbank');
+}
+
+// LANGKAH 2 DARI 2: MULAI PERCAKAPAN (TANPA SUARA ROBOT KARAKTER)
+function startConversation() {
+  const situation = state.currentSituation;
   state.currentQuestionIndex = 0;
 
-  // Set visual tema tempat
   conversationStage.style.backgroundColor = situation.bgColor;
   currentPlaceTitle.textContent = `${situation.icon} ${situation.title}`;
   stageCharacterAvatar.textContent = state.selectedCharacter.avatar;
+  stageCharacterAvatar.style.backgroundColor = state.selectedCharacter.frameBg;
   stageCharacterName.textContent = state.selectedCharacter.name;
 
   loadQuestion();
@@ -329,7 +527,6 @@ function loadQuestion() {
   const qIndex = state.currentQuestionIndex;
   const questionObj = sit.questions[qIndex];
 
-  // Update Progress Dots
   progressDots.innerHTML = '';
   sit.questions.forEach((_, idx) => {
     const dot = document.createElement('span');
@@ -339,30 +536,26 @@ function loadQuestion() {
     progressDots.appendChild(dot);
   });
 
-  // Set Pertanyaan & Scaffolds
+  // Tampilkan pertanyaan karakter (teks saja, tanpa suara robot)
   characterQuestion.textContent = questionObj.text;
   sentenceStarter.textContent = `"${questionObj.starter}"`;
 
-  // Render Vocabulary Hints (bisa diklik untuk mendengar pengucapan)
+  // Hints tetap bisa diklik untuk mendengar pelafalan kata
   vocabChips.innerHTML = '';
   questionObj.hints.forEach(hint => {
     const chip = document.createElement('button');
     chip.className = 'vocab-chip';
-    chip.textContent = hint;
-    chip.title = 'Click to hear pronunciation';
-    chip.addEventListener('click', () => speakText(hint));
+    chip.textContent = `${hint} 🔊`;
+    chip.title = 'Klik untuk mendengar cara baca';
+    chip.addEventListener('click', () => speakWord(hint));
     vocabChips.appendChild(chip);
   });
 
-  // Reset Area Jawaban Siswa
   transcriptText.innerHTML = '<span class="placeholder-text">Tap the microphone and speak your answer! 🎙️</span>';
   feedbackBanner.style.display = 'none';
   btnRetry.style.display = 'none';
   btnNextQuestion.style.display = 'none';
   btnNextQuestion.textContent = (qIndex === sit.questions.length - 1) ? 'Finish! 🎉' : 'Next ➡️';
-
-  // Karakter membacakan pertanyaan otomatis
-  speakText(questionObj.text);
 }
 
 function completeSituation() {
@@ -373,11 +566,10 @@ function completeSituation() {
     starCountEl.textContent = state.stars;
   }
 
-  document.getElementById('rewardMessage').textContent = 
+  document.getElementById('rewardMessage').textContent =
     `You practiced speaking English at the ${sit.title}!`;
   document.getElementById('rewardBuddyAvatar').textContent = state.selectedCharacter.avatar;
 
-  speakText("You did it! Amazing! You earned 3 stars!");
   switchScreen('reward');
 }
 
@@ -397,15 +589,17 @@ document.getElementById('btnChangeBuddy').addEventListener('click', () => {
   switchScreen('character');
 });
 
-document.getElementById('btnBackToMap').addEventListener('click', () => {
-  window.speechSynthesis.cancel();
+document.getElementById('btnWbBackToMap').addEventListener('click', () => {
   renderSituations();
   switchScreen('situations');
 });
 
-document.getElementById('btnListenQuestion').addEventListener('click', () => {
-  const qText = state.currentSituation.questions[state.currentQuestionIndex].text;
-  speakText(qText);
+document.getElementById('btnProceedToSpeak').addEventListener('click', () => {
+  startConversation();
+});
+
+document.getElementById('btnBackToWordBank').addEventListener('click', () => {
+  openWordBank(state.currentSituation);
 });
 
 btnMic.addEventListener('click', () => {
@@ -437,7 +631,7 @@ btnNextQuestion.addEventListener('click', () => {
 });
 
 document.getElementById('btnPlayAgainSituation').addEventListener('click', () => {
-  startSituation(state.currentSituation);
+  openWordBank(state.currentSituation);
 });
 
 document.getElementById('btnChooseAnotherPlace').addEventListener('click', () => {
